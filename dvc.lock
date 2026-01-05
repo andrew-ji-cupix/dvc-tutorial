@@ -1,0 +1,123 @@
+schema: '2.0'
+stages:
+  validate_raw_data:
+    cmd: python src/validate.py --input train --input test --output 
+      validation_report.json
+    deps:
+    - path: src/validate.py
+      hash: md5
+      md5: ca3edb38cc202c8182c502bdbe54a610
+      size: 4477
+      isexec: true
+    - path: test
+      hash: md5
+      md5: 7754fd9869036242d4a4ff55d7ca7178.dir
+      size: 22676346
+      nfiles: 10000
+    - path: train
+      hash: md5
+      md5: b165fc8aaa602253a46df58872551946.dir
+      size: 113389063
+      nfiles: 50001
+    params:
+      params.yaml:
+        preprocess.test_dir: test
+        preprocess.train_dir: train
+        validation.calculate_stats: true
+    outs:
+    - path: validation_report.json
+      hash: md5
+      md5: 6292ff56e711b0a8501adf5d85ce1924
+      size: 638
+  preprocess_data:
+    cmd: python src/preprocess.py
+    deps:
+    - path: src/preprocess.py
+      hash: md5
+      md5: 7c25945c240bb1cf699e32641c0f7529
+      size: 6361
+      isexec: true
+    - path: src/utils.py
+      hash: md5
+      md5: eaee8ce78791804147aa9ab10830bd2d
+      size: 975
+      isexec: true
+    - path: test
+      hash: md5
+      md5: 7754fd9869036242d4a4ff55d7ca7178.dir
+      size: 22676346
+      nfiles: 10000
+    - path: train
+      hash: md5
+      md5: b165fc8aaa602253a46df58872551946.dir
+      size: 113389063
+      nfiles: 50001
+    params:
+      params.yaml:
+        preprocess:
+          train_dir: train
+          test_dir: test
+          output_dir: processed_data
+          resize:
+            enabled: true
+            width: 32
+            height: 32
+          normalize:
+            enabled: true
+            mean:
+            - 0.4914
+            - 0.4822
+            - 0.4465
+            std:
+            - 0.247
+            - 0.2435
+            - 0.2616
+          augmentation:
+            enabled: true
+            horizontal_flip: true
+            rotation_degrees: 15
+            brightness_factor: 0.2
+            contrast_factor: 0.2
+          quality:
+            min_size: 1024
+            max_size: 50000
+            check_corruption: true
+          subset:
+            enabled: false
+            train_samples_per_class: 500
+            test_samples_per_class: 100
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 0c87cecb2242632a14dfd4feddd7d108
+      size: 1697
+    - path: processed_data
+      hash: md5
+      md5: 3773fcd9da1aefefa0bc771131f8cb74.dir
+      size: 135953421
+      nfiles: 59927
+  validate_processed_data:
+    cmd: python src/validate.py --input processed_data/train --input 
+      processed_data/test --output processed_validation.json
+    deps:
+    - path: processed_data
+      hash: md5
+      md5: 3773fcd9da1aefefa0bc771131f8cb74.dir
+      size: 135953421
+      nfiles: 59927
+    - path: src/validate.py
+      hash: md5
+      md5: ca3edb38cc202c8182c502bdbe54a610
+      size: 4477
+      isexec: true
+    params:
+      params.yaml:
+        validation:
+          calculate_stats: true
+          generate_samples: true
+          num_samples: 10
+    outs:
+    - path: processed_validation.json
+      hash: md5
+      md5: ad7a8f737fbabba2541f0323e47310ca
+      size: 639

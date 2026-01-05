@@ -1,0 +1,80 @@
+{
+  "preprocessing": {
+    "parameters": {
+      "train_dir": "train",
+      "test_dir": "test",
+      "output_dir": "processed_data",
+      "resize": {
+        "enabled": true,
+        "width": 32,
+        "height": 32
+      },
+      "normalize": {
+        "enabled": true,
+        "mean": [
+          0.4914,
+          0.4822,
+          0.4465
+        ],
+        "std": [
+          0.247,
+          0.2435,
+          0.2616
+        ]
+      },
+      "augmentation": {
+        "enabled": true,
+        "horizontal_flip": true,
+        "rotation_degrees": 15,
+        "brightness_factor": 0.2,
+        "contrast_factor": 0.2
+      },
+      "quality": {
+        "min_size": 1024,
+        "max_size": 50000,
+        "check_corruption": true
+      },
+      "subset": {
+        "enabled": false,
+        "train_samples_per_class": 500,
+        "test_samples_per_class": 100
+      }
+    },
+    "train": {
+      "total_images": 50000,
+      "processed_images": 49938,
+      "skipped_images": 62,
+      "class_distribution": {
+        "airplane": 4962,
+        "automobile": 4999,
+        "bird": 4983,
+        "cat": 4994,
+        "deer": 5000,
+        "dog": 5005,
+        "frog": 4999,
+        "horse": 5000,
+        "ship": 4996,
+        "truck": 5000
+      }
+    },
+    "test": {
+      "total_images": 10000,
+      "processed_images": 9989,
+      "skipped_images": 11,
+      "class_distribution": {
+        "airplane": 991,
+        "automobile": 1000,
+        "bird": 998,
+        "cat": 1000,
+        "deer": 1000,
+        "dog": 1000,
+        "frog": 1000,
+        "horse": 1000,
+        "ship": 1000,
+        "truck": 1000
+      }
+    },
+    "total_processed": 59927,
+    "total_skipped": 73
+  }
+}

@@ -12,6 +12,9 @@ import numpy as np
 import json
 from tqdm import tqdm
 import shutil
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
 from utils import set_seed, ensure_dir
 
 

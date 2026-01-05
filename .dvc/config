@@ -3,3 +3,4 @@
 ['remote "s3storage"']
     url = s3://andrew-dvc-apne-2/cifar10-demo
     region = ap-northeast-2
+    profile = default

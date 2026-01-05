@@ -1,0 +1,34 @@
+{
+  "total_images": 59927,
+  "total_size_mb": 129.6552858352661,
+  "class_distribution": {
+    "cat": 5994,
+    "dog": 6005,
+    "truck": 6000,
+    "bird": 5981,
+    "airplane": 5953,
+    "ship": 5996,
+    "frog": 5999,
+    "horse": 6000,
+    "deer": 6000,
+    "automobile": 5999
+  },
+  "global_mean": [
+    0.48652807723317165,
+    0.47716862358135026,
+    0.4426710509149175
+  ],
+  "global_std": [
+    0.19662635124386701,
+    0.19401056308574752,
+    0.19662906620447276
+  ],
+  "corrupted_images": 0,
+  "size_violations": 34,
+  "class_balance": {
+    "min": 5953,
+    "max": 6005,
+    "mean": 5992.7,
+    "std": 14.546820958546236
+  }
+}
