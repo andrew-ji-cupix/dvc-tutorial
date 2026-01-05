@@ -1,0 +1,46 @@
+stages:
+  # Stage 1: 원본 데이터 검증
+  validate_raw_data:
+    cmd: python src/validate.py --input train --input test --output validation_report.json
+    deps:
+      - src/validate.py
+      - train
+      - test
+    params:
+      - preprocess.train_dir
+      - preprocess.test_dir
+      - validation.calculate_stats
+    metrics:
+      - validation_report.json:
+          cache: false
+    desc: "원본 CIFAR-10 데이터 품질 및 통계 검증"
+
+  # Stage 2: 데이터 전처리
+  preprocess_data:
+    cmd: python src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - src/utils.py
+      - train
+      - test
+    params:
+      - preprocess
+    outs:
+      - processed_data
+    metrics:
+      - metrics.json:
+          cache: false
+    desc: "CIFAR-10 이미지 전처리 (정규화, 증강)"
+
+  # Stage 3: 처리된 데이터 검증
+  validate_processed_data:
+    cmd: python src/validate.py --input processed_data/train --input processed_data/test --output processed_validation.json
+    deps:
+      - src/validate.py
+      - processed_data
+    params:
+      - validation
+    metrics:
+      - processed_validation.json:
+          cache: false
+    desc: "처리된 데이터 품질 검증"

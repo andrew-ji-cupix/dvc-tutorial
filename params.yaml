@@ -1,0 +1,44 @@
+# CIFAR-10 데이터 전처리 파라미터
+preprocess:
+  # 입력/출력 디렉토리
+  train_dir: train
+  test_dir: test
+  output_dir: processed_data
+
+  # 이미지 리사이징
+  resize:
+    enabled: true
+    width: 32
+    height: 32
+
+  # 정규화 (CIFAR-10 표준 통계)
+  normalize:
+    enabled: true
+    mean: [0.4914, 0.4822, 0.4465]  # CIFAR-10 RGB 평균
+    std: [0.2470, 0.2435, 0.2616]   # CIFAR-10 RGB 표준편차
+
+  # 데이터 증강
+  augmentation:
+    enabled: true
+    horizontal_flip: true
+    rotation_degrees: 15
+    brightness_factor: 0.2
+    contrast_factor: 0.2
+
+  # 품질 체크
+  quality:
+    min_size: 1024      # 최소 파일 크기 (bytes)
+    max_size: 50000     # 최대 파일 크기 (bytes)
+    check_corruption: true
+
+  # 빠른 실험용 서브셋
+  subset:
+    enabled: false
+    train_samples_per_class: 500
+    test_samples_per_class: 100
+
+# 검증 파라미터
+validation:
+  calculate_stats: true
+  generate_samples: true
+  num_samples: 10
