@@ -193,6 +193,107 @@ dvc exp run --set-param preprocess.augmentation.rotation_degrees=30 --name heavy
 dvc exp show
 ```
 
+### 시나리오 3: 데이터 라벨링 수정
+```bash
+# 라벨링 수정 데모 실행
+python src/relabel_demo.py
+
+# 변경사항 추적
+dvc add train
+git add train.dvc relabeling_report_scenario1.json
+git commit -m "Fix: Correct mislabeled cat→dog images"
+
+# S3에 업로드
+dvc push
+
+# 파이프라인 재실행
+dvc repro
+```
+
+## 데이터 라벨링 수정 워크플로우
+
+실제 ML 프로젝트에서는 데이터 라벨이 잘못되었거나 라벨링 정책이 변경되는 경우가 자주 발생합니다.
+DVC를 사용하면 이러한 변경사항을 체계적으로 추적하고 관리할 수 있습니다.
+
+### 라벨 수정 프로세스
+
+1. **라벨 오류 발견 및 수정**
+   ```bash
+   # 라벨링 수정 스크립트 실행
+   python src/relabel_demo.py
+   ```
+
+2. **변경사항 추적**
+   ```bash
+   # 현재 상태 확인
+   dvc status
+   git status
+
+   # DVC로 데이터 변경사항 추적
+   dvc add train
+   ```
+
+3. **변경사항 커밋**
+   ```bash
+   # Git에 메타데이터와 리포트 커밋
+   git add train.dvc relabeling_report_*.json
+   git commit -m "Fix: Correct mislabeled images"
+   ```
+
+4. **원격 저장소에 업로드**
+   ```bash
+   # S3에 실제 데이터 업로드
+   dvc push
+
+   # Git에 메타데이터 푸시
+   git push
+   ```
+
+5. **파이프라인 재실행**
+   ```bash
+   # 변경된 데이터로 파이프라인 재실행
+   dvc repro
+   ```
+
+### 라벨 변경 이력 관리
+
+```bash
+# 라벨 변경 이력 확인
+git log --oneline --grep="relabel\|Fix:"
+
+# 특정 시점의 데이터로 복원
+git checkout <commit-hash> train.dvc
+dvc checkout
+
+# 최신 버전으로 되돌리기
+git checkout main train.dvc
+dvc checkout
+```
+
+### 라벨링 수정 시나리오 예시
+
+**시나리오 1: 소규모 오류 수정**
+- 상황: 데이터 검수 중 잘못 분류된 이미지 5개 발견
+- 액션: cat → dog 재분류
+- 영향: 최소한의 변경으로 모델 성능 개선
+
+**시나리오 2: 정책 변경에 따른 재분류**
+- 상황: 라벨링 가이드라인 업데이트
+- 액션: automobile → truck 대규모 재분류 (20개)
+- 영향: 클래스 정의 명확화
+
+**시나리오 3: 테스트 데이터 품질 개선**
+- 상황: 모호한 테스트 이미지 제거
+- 액션: bird → airplane 재분류 (3개)
+- 영향: 평가 신뢰성 향상
+
+### 라벨 수정의 장점
+
+1. **추적 가능성**: 모든 라벨 변경사항이 Git 이력에 기록됨
+2. **재현성**: 언제든 이전 라벨 버전으로 복원 가능
+3. **협업**: 팀원들과 라벨 변경사항 공유
+4. **투명성**: 변경 이유와 영향을 리포트로 문서화
+
 ## 참고 자료
 
 - [DVC 문서](https://dvc.org/doc)

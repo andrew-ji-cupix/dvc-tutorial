@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-01-05T13:25:23.200608",
+  "data_dir": "train",
+  "source_class": "cat",
+  "target_class": "dog",
+  "num_images_moved": 5,
+  "moved_files": [
+    {
+      "original": "train/cat/felis_catus_s_001548.png",
+      "new": "train/dog/felis_catus_s_001548.png"
+    },
+    {
+      "original": "train/cat/true_cat_s_000656.png",
+      "new": "train/dog/true_cat_s_000656.png"
+    },
+    {
+      "original": "train/cat/tabby_cat_s_001916.png",
+      "new": "train/dog/tabby_cat_s_001916.png"
+    },
+    {
+      "original": "train/cat/tabby_s_000529.png",
+      "new": "train/dog/tabby_s_000529.png"
+    },
+    {
+      "original": "train/cat/felis_catus_s_001512.png",
+      "new": "train/dog/felis_catus_s_001512.png"
+    }
+  ],
+  "source_remaining": 4995,
+  "target_total": 5005
+}
